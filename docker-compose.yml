@@ -1,0 +1,24 @@
+services:
+  frontend:
+    container_name: frontend
+    image: node:24-alpine
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    working_dir: /frontend-app
+    volumes:
+      - ./node_modules:/frontend-app/node_modules
+      - ./public:/frontend-app/public
+      - ./src:/frontend-app/src
+      - ./index.html:/frontend-app/index.html
+      - ./package-lock.json:/frontend-app/package-lock.json
+      - ./package.json:/frontend-app/package.json
+      - ./tsconfig.app.json:/frontend-app/tsconfig.app.json
+      - ./tsconfig.json:/frontend-app/tsconfig.json
+      - ./tsconfig.node.json:/frontend-app/tsconfig.node.json
+      - ./vite.config.ts:/frontend-app/vite.config.ts
+    ports:
+     - "127.0.0.1:5173:5173"
+    networks: [sdv-docker]
+
+networks:
+  sdv-docker:
+    external: true

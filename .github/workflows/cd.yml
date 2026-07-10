@@ -1,0 +1,41 @@
+name: Frontend CD
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  frontend-check:
+    name: Check frontend build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+  build-image:
+    name: Check Docker image build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker compose -f docker-compose.yml build
+
+  # TODO: Add a deploy job here to deploy the frontend on the server
